@@ -127,7 +127,7 @@ async def monitor_status(interaction: discord.Interaction):
 async def set_url(interaction: discord.Interaction, url: str):
     global DOMAIN_URL
     DOMAIN_URL = url
-    await interaction.response.send_message(f"✅ URL set to: {DOMAIN_URL}")
+    await interaction.response.send_message(f"✅ URL set to: {DOMAIN_URL}.")
 
 
 @bot.tree.command(name="set_interval", description="Set the monitoring interval")
@@ -136,14 +136,14 @@ async def set_interval(interaction: discord.Interaction, interval: int):
 
     if interval < MINIMUM_CHECK_INTERVAL:
         await interaction.response.send_message(
-            f"❌ Interval too low (minimum is {MINIMUM_CHECK_INTERVAL} seconds)",
+            f"❌ Interval too low (minimum is {MINIMUM_CHECK_INTERVAL} seconds).",
             ephemeral=True
         )
         return
 
     CHECK_INTERVAL = interval
     await interaction.response.send_message(
-        f"⏱️ Monitoring interval set to {CHECK_INTERVAL}s"
+        f"⏱️ Monitoring interval set to {CHECK_INTERVAL}s."
     )
 
 
@@ -169,7 +169,6 @@ async def stop(interaction: discord.Interaction):
     global MONITOR_ENABLED
     MONITOR_ENABLED = False
     await interaction.response.send_message("🛑 Monitoring stopped")
-
 
 @bot.tree.command(
     name="list_commands",
